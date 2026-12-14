@@ -1,0 +1,19 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "presence": {
+      ".read": "auth != null && auth.uid === 'PASTE_ADMIN_AUTH_UID_HERE'",
+      "$uid": {
+        ".write": "auth != null && auth.uid === $uid",
+        ".validate": "newData.hasChildren(['connectedAt'])"
+      }
+    },
+    "stats": {
+      "totalVisits": {
+        ".read": "auth != null && auth.uid === 'PASTE_ADMIN_AUTH_UID_HERE'",
+        ".write": "auth != null && newData.isNumber() && newData.val() >= data.val() && newData.val() <= data.val() + 1"
+      }
+    }
+  }
+}

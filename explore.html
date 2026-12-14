@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#061326">
+  <title>Explore | AVERASOFT</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="explore-page">
+  <header class="topbar">
+    <a class="brand-mark small-brand" href="index.html" aria-label="Home">
+      <img id="companyLogo" alt="AVERASOFT logo" hidden><span id="logoFallback">A</span>
+    </a>
+    <label class="language-wrap">
+      <span class="globe">◎</span>
+      <select id="languageSelect" aria-label="Choose language">
+        <option value="en">English</option><option value="bn">বাংলা</option><option value="ar">العربية</option>
+      </select>
+    </label>
+  </header>
+
+  <main class="explore-main">
+    <div class="page-heading">
+      <p class="eyebrow" data-i18n="discover">DISCOVER AVERASOFT</p>
+      <h1 data-i18n="exploreTitle">Explore</h1>
+    </div>
+
+    <section class="guideline-panel">
+      <div class="panel-symbol">i</div>
+      <div>
+        <h2 data-i18n="downloadGuide">Download Guidelines</h2>
+        <p id="guidelineText" data-i18n="guideLoading">Loading instructions…</p>
+      </div>
+    </section>
+
+    <section class="apps-section">
+      <div class="section-heading">
+        <h2 data-i18n="ourApps">Our Applications</h2>
+        <span id="appCount" class="muted small"></span>
+      </div>
+      <div id="appList" class="app-list">
+        <div class="loading-card">Loading applications…</div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav" aria-label="Main navigation">
+    <a class="nav-item" href="index.html"><span class="nav-icon">⌂</span><span data-i18n="home">Home</span></a>
+    <a class="nav-item active" href="explore.html"><span class="nav-icon">⌕</span><span data-i18n="explore">Explore</span></a>
+  </nav>
+
+  <script type="module" src="assets/js/explore.js"></script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#061326">
+  <title>Admin | AVERASOFT</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body class="admin-page">
+  <main class="admin-shell">
+    <div class="admin-brand"><span class="brand-letter">A</span><div><strong>AVERASOFT</strong><small>ADMIN CONTROL CENTER</small></div></div>
+
+    <section id="loginPanel" class="admin-panel login-panel">
+      <p class="eyebrow">SECURE ACCESS</p><h1>Administrator Login</h1>
+      <form id="loginForm" class="form-stack">
+        <label>Email<input id="adminEmail" type="email" autocomplete="username" required></label>
+        <label>Password<input id="adminPassword" type="password" autocomplete="current-password" required></label>
+        <button class="primary-button" type="submit">Sign in</button>
+      </form>
+      <p id="loginMessage" class="status-message" aria-live="polite"></p>
+      <a class="text-link" href="../index.html">← Back to website</a>
+    </section>
+
+    <section id="dashboard" hidden>
+      <div class="admin-heading">
+        <div><p class="eyebrow">CONTROL CENTER</p><h1>Dashboard</h1><p id="adminIdentity" class="muted"></p></div>
+        <button id="logoutButton" class="secondary-button">Sign out</button>
+      </div>
+
+      <div class="stats-grid">
+        <article class="stat-card"><span>Live visitors</span><strong id="liveVisitors">—</strong></article>
+        <article class="stat-card"><span>Total visits</span><strong id="totalVisits">—</strong></article>
+        <article class="stat-card"><span>Applications</span><strong id="totalApps">—</strong></article>
+        <article class="stat-card"><span>Ratings received</span><strong id="totalRatings">—</strong></article>
+      </div>
+
+      <section class="admin-panel">
+        <h2>Home page identity</h2>
+        <label>Company logo (PNG, JPG or WebP; max 200 KB)
+          <input id="logoFile" type="file" accept="image/png,image/jpeg,image/webp">
+        </label>
+        <div class="logo-preview-wrap"><img id="logoPreview" alt="Logo preview" hidden><span id="logoPreviewFallback">No logo uploaded</span></div>
+        <button id="saveLogoButton" class="primary-button" type="button">Save logo</button>
+      </section>
+
+      <section class="admin-panel">
+        <h2>Download guidelines</h2>
+        <label>English<textarea id="guideEn" rows="3" placeholder="Write download instructions in English"></textarea></label>
+        <label>বাংলা<textarea id="guideBn" rows="3" placeholder="ডাউনলোড নির্দেশিকা বাংলায় লিখুন"></textarea></label>
+        <label>العربية<textarea id="guideAr" rows="3" placeholder="اكتب تعليمات التنزيل باللغة العربية"></textarea></label>
+        <button id="saveGuideButton" class="primary-button" type="button">Save guidelines</button>
+      </section>
+
+      <section class="admin-panel">
+        <h2>Application manager</h2>
+        <form id="appForm" class="form-stack">
+          <input id="editingAppId" type="hidden">
+          <label>Application name<input id="appName" required maxlength="70"></label>
+          <label>Android package name<input id="appPackage" required placeholder="com.averasoft.example"></label>
+          <label>Category / subject<input id="appCategory" required maxlength="60" placeholder="Video Editing, Audio, Tools…"></label>
+          <label>Version<input id="appVersion" required placeholder="1.0.0"></label>
+          <label>APK download URL<input id="appUrl" type="url" required placeholder="https://github.com/OWNER/REPO/releases/download/..."></label>
+          <label>Icon image URL (optional)<input id="appIcon" type="url" placeholder="https://..."></label>
+          <label>Short description<input id="appDescription" maxlength="180"></label>
+          <div class="button-row">
+            <button class="primary-button" type="submit">Save application</button>
+            <button id="cancelEditButton" class="secondary-button" type="button">Clear</button>
+          </div>
+        </form>
+        <div id="adminAppList" class="admin-app-list"></div>
+      </section>
+
+      <section class="admin-panel">
+        <h2>Visitor analytics</h2>
+        <p class="muted">Live visitor count is an estimate of currently connected browser sessions. Total visits are counted by the website and are not an audited unique-person count.</p>
+        <p>Live visitors: <strong id="liveVisitorsDetail">—</strong></p>
+        <p>Total visits: <strong id="totalVisitsDetail">—</strong></p>
+      </section>
+      <p id="adminMessage" class="status-message" aria-live="polite"></p>
+    </section>
+  </main>
+  <script type="module" src="../assets/js/admin.js"></script>
+</body>
+</html>
